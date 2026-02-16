@@ -1,0 +1,6 @@
+python-dotenv
+typing-extensions
+langchain-core
+langgraph
+langchain-openai
+langchain-ollama

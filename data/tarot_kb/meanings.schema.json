@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tarot Meaning KB",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "upright": {
+        "$ref": "#/$defs/orientationBlock"
+      },
+      "reversed": {
+        "$ref": "#/$defs/orientationBlock"
+      }
+    },
+    "required": [
+      "upright",
+      "reversed"
+    ]
+  },
+  "$defs": {
+    "orientationBlock": {
+      "type": "object",
+      "properties": {
+        "universal": {
+          "type": "string"
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "universal"
+      ]
+    }
+  }
+}

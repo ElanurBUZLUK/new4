@@ -1,0 +1,170 @@
+{
+  "_schema_version": "v1",
+  "major_00_fool": {
+    "upright": {
+      "universal": "Yeni bir baslangic, risk alma ve acik zihin temasi.",
+      "domains": {
+        "love": "Yeni bir iliski olasiligi veya iliskide taze bir sayfa.",
+        "career": "Yeni bir is adimi ya da cesur bir kariyer hamlesi.",
+        "finance": "Finansta yeni bir firsat; plansiz riske dikkat."
+      },
+      "roles": {
+        "past": "Gecmiste plansiz ama cesur bir adim atildi.",
+        "present": "Su anda bilinmeyene adim atma enerjisi yuksek.",
+        "future": "Yakinda beklenmedik bir acilim ortaya cikabilir.",
+        "action": "Konfor alanindan kontrollu bicimde cik."
+      },
+      "themes": [
+        "new_beginning",
+        "openness",
+        "risk"
+      ]
+    },
+    "reversed": {
+      "universal": "Dusunmeden risk alma, daginiklik veya tereddut.",
+      "domains": {
+        "love": "Yeni iliski adiminda acelecilik veya belirsizlik.",
+        "career": "Kariyerde plansiz hamle riski; once planlama gerekli."
+      },
+      "roles": {
+        "present": "Su an netlik eksigi var; acele karar sakincali.",
+        "action": "Adim atmadan once hedef ve sinirlarini netlestir."
+      },
+      "themes": [
+        "impulsiveness",
+        "uncertainty"
+      ]
+    }
+  },
+  "major_01_magician": {
+    "upright": {
+      "universal": "Niyet, odak ve kaynaklari etkin kullanma gucu.",
+      "domains": {
+        "love": "Iletisim ve niyet netligi iliskide ilerleme getirir.",
+        "career": "Beceri ve inisiyatifle sonucu etkileme kapasitesi yuksek."
+      },
+      "roles": {
+        "present": "Durumu aktif bicimde yonetebilecek guc sende.",
+        "action": "Niyetini netlestir ve somut adim planla."
+      },
+      "themes": [
+        "agency",
+        "focus",
+        "manifestation"
+      ]
+    },
+    "reversed": {
+      "universal": "Dagilan enerji, manipulative iletisim veya kaynak israfi.",
+      "domains": {
+        "career": "Odaksizlik performansi dusurebilir; once oncelikleri toparla."
+      },
+      "roles": {
+        "present": "Enerji birden fazla yone dagiliyor.",
+        "action": "Tek bir hedefe odaklan ve net bir eylem cizelgesi kur."
+      },
+      "themes": [
+        "scattered_energy",
+        "misalignment"
+      ]
+    }
+  },
+  "major_16_tower": {
+    "upright": {
+      "universal": "Ani degisim, eski yapinin yikilmasi ve gercekle yuzlesme.",
+      "domains": {
+        "love": "Iliskide beklenmedik bir sarsinti; gercekler aciga cikabilir.",
+        "career": "Is duzeninde ani degisim; stratejiyi hizla guncellemek gerekir."
+      },
+      "roles": {
+        "present": "Mevcut duzen surdurulemez hale gelmis olabilir.",
+        "outcome": "Kisa vadede zorlayici ama uzun vadede temizleyici bir kirilim."
+      },
+      "themes": [
+        "sudden_change",
+        "truth",
+        "rebuild"
+      ]
+    },
+    "reversed": {
+      "universal": "Geciken degisim, icsel gerilim veya direncli donusum.",
+      "themes": [
+        "resistance",
+        "delayed_shift"
+      ]
+    }
+  },
+  "major_17_star": {
+    "upright": {
+      "universal": "Umut, iyilesme ve uzun vadeli vizyon.",
+      "domains": {
+        "love": "Iliskide guvenin yeniden insasi ve umutlu bir akim.",
+        "career": "Kariyerde vizyonunu destekleyen bir toparlanma donemi."
+      },
+      "roles": {
+        "future": "Ilerleyen surecte umut veren netlesme olasiligi yuksek.",
+        "outcome": "Sonuc iyilestirici ve motive edici olabilir."
+      },
+      "themes": [
+        "hope",
+        "healing",
+        "clarity"
+      ]
+    },
+    "reversed": {
+      "universal": "Gecici umutsuzluk veya motivasyon kaybi.",
+      "themes": [
+        "disconnection",
+        "fatigue"
+      ]
+    }
+  },
+  "cups_02": {
+    "upright": {
+      "universal": "Karsilikli bag, uyum ve ortak niyet.",
+      "domains": {
+        "love": "Karsilikli cekim ve bag kurma potansiyeli.",
+        "social": "Ortaklik ve isbirligiyle ilerleme."
+      },
+      "roles": {
+        "present": "Iki taraf arasinda uyumlu bir bag kuruluyor.",
+        "outcome": "Uyumlu bir ortak zemin bulunabilir."
+      },
+      "themes": [
+        "partnership",
+        "mutuality"
+      ]
+    },
+    "reversed": {
+      "universal": "Uyum bozulmasi, iletisimde kopukluk veya dengesizlik.",
+      "themes": [
+        "miscommunication",
+        "imbalance"
+      ]
+    }
+  },
+  "swords_03": {
+    "upright": {
+      "universal": "Hayal kirikligi, aci gercek veya duygusal kirilma.",
+      "domains": {
+        "love": "Kalp kirikligi veya zor bir duygusal farkindalik.",
+        "career": "Sert geri bildirim ya da zor bir karar asamasi."
+      },
+      "roles": {
+        "past": "Gecmiste olusan bir kirginlik bugunu etkiliyor.",
+        "present": "Duygusal zorlanma acikca kabul edilmeli."
+      },
+      "themes": [
+        "heartbreak",
+        "truth",
+        "release"
+      ]
+    },
+    "reversed": {
+      "universal": "Iyilesme baslangici, aciyi birakma veya kapanis arayisi.",
+      "themes": [
+        "recovery",
+        "release"
+      ]
+    }
+  }
+}
