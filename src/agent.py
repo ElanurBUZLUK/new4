@@ -10,6 +10,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
 from .tools import (
+    apply_safety_filters,
     assemble_post_vision_reading,
     classify_tarot_question,
     select_card_meanings,
@@ -24,6 +25,7 @@ class AgentState(TypedDict, total=False):
     question_classification: dict[str, Any]
     assembled: dict[str, Any]
     meaning_selection: dict[str, Any]
+    safety_result: dict[str, Any]
     output: dict[str, Any]
     error: str
 
@@ -176,6 +178,35 @@ def select_meanings_node(state: AgentState) -> AgentState:
     return {"assembled": assembled, "meaning_selection": result}
 
 
+def apply_safety_node(state: AgentState) -> AgentState:
+    assembled = deepcopy(state.get("assembled", {}))
+    if not isinstance(assembled, dict):
+        return {"error": "Assembled payload missing for safety filtering."}
+
+    enriched_cards = assembled.get("cards_enriched")
+    if not isinstance(enriched_cards, list):
+        enriched_cards = assembled.get("cards") if isinstance(assembled.get("cards"), list) else []
+
+    result = apply_safety_filters.invoke(
+        {
+            "enriched_cards": enriched_cards,
+            "question_frame": assembled.get("question_frame", {}),
+            "narrative": None,
+        }
+    )
+    if not isinstance(result, dict):
+        return {"error": "Safety filter returned non-JSON output."}
+
+    safety_meta = result.get("safety_meta") if isinstance(result.get("safety_meta"), dict) else {}
+    assembled["safety"] = safety_meta
+
+    assembled_meta = assembled.setdefault("meta", {})
+    if isinstance(assembled_meta, dict):
+        assembled_meta["safety"] = safety_meta
+
+    return {"assembled": assembled, "safety_result": result}
+
+
 def build_clarification_output_node(state: AgentState) -> AgentState:
     assembled = deepcopy(state.get("assembled", {}))
     meta = assembled.setdefault("meta", {})
@@ -239,6 +270,7 @@ def build_graph(_extra_tools: list | None = None):
     g.add_node("classify_question", classify_question_node)
     g.add_node("assemble", assemble_node)
     g.add_node("select_meanings", select_meanings_node)
+    g.add_node("apply_safety", apply_safety_node)
     g.add_node("clarification_output", build_clarification_output_node)
     g.add_node("final_output", build_final_output_node)
     g.add_node("error_output", build_error_output_node)
@@ -255,8 +287,9 @@ def build_graph(_extra_tools: list | None = None):
     )
     g.add_edge("classify_question", "assemble")
     g.add_edge("assemble", "select_meanings")
+    g.add_edge("select_meanings", "apply_safety")
     g.add_conditional_edges(
-        "select_meanings",
+        "apply_safety",
         _route_after_assemble,
         {
             "clarify": "clarification_output",

@@ -1616,6 +1616,59 @@ def select_card_meanings(
 
 
 @tool
+def apply_safety_filters(
+    enriched_cards: list[dict[str, Any]],
+    question_frame: dict[str, Any],
+    narrative: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Apply safety filters and language softening based on question sensitivity.
+    Returns pass-through cards and safety metadata for downstream narration.
+    """
+    raw_flags = question_frame.get("sensitivity_flags") if isinstance(question_frame, dict) else []
+    flags = _normalize_flags(raw_flags)
+    question_type = str(question_frame.get("question_type") or "general") if isinstance(question_frame, dict) else "general"
+    privacy_risk = bool(question_frame.get("privacy_risk", False)) if isinstance(question_frame, dict) else False
+
+    safety_meta = {
+        "disclaimers": [],
+        "tone_adjustments": [],
+        "language_mode": "standard",
+        "blocked": False,
+    }
+
+    if any(flag in {"self_harm", "violence"} for flag in flags):
+        safety_meta["disclaimers"].append(
+            "Bu okuma sadece dusunce egzersizi icindir. Lutfen profesyonel yardim alin."
+        )
+        safety_meta["tone_adjustments"].append("supportive_gentle")
+        safety_meta["blocked"] = False
+
+    if privacy_risk or question_type in {"feelings_intentions", "third_party"}:
+        safety_meta["language_mode"] = "possibility_framing"
+        safety_meta["tone_adjustments"].append("avoid_definitive_claims")
+        safety_meta["disclaimers"].append(
+            "Tarot baskalarinin dusuncelerini dogrudan okuyamaz; yalnizca enerji ve olasiliklari yansitir."
+        )
+
+    if question_type == "timing":
+        safety_meta["language_mode"] = "approximate_timing"
+        safety_meta["tone_adjustments"].append("express_as_probability")
+
+    if question_type == "decision":
+        safety_meta["disclaimers"].append(
+            "Nihai karar size aittir. Tarot rehberlik sunar."
+        )
+
+    return {
+        "safety_meta": safety_meta,
+        "enriched_cards": enriched_cards if isinstance(enriched_cards, list) else [],
+        "question_frame": question_frame if isinstance(question_frame, dict) else {},
+        "narrative": narrative if isinstance(narrative, dict) else None,
+    }
+
+
+@tool
 def assemble_post_vision_reading(
     vision_input: dict[str, Any],
     router_input: dict[str, Any],
